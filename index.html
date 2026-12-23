@@ -1,58 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eric Brock is an M.Arch candidate at ASU building a foundation for computational architecture through coursework, research, and early writing.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Eric Brock — About</title>
-  <link rel="stylesheet" href="style.css?v=20260717f">
+<meta charset="utf-8">
+<title>brck</title>
+<meta name="description" content="Eric Brock is a designer of spaces, narratives and sound. Phoenix, Arizona.">
+<meta property="og:title" content="brck">
+<meta property="og:description" content="Eric Brock is a designer of spaces, narratives and sound. Phoenix, Arizona.">
+<meta property="og:image" content="https://brck.design/img/forum-1.jpg">
+<meta property="og:url" content="https://brck.design/">
+<link rel="canonical" href="https://brck.design/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#161616;--soft:#5c5c5c}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.45 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0;font-size:inherit;font-weight:inherit}
+main h1,.first h2{font-weight:700}
+.words h1{text-wrap:balance}
+img{display:block;width:100%;height:auto}
+.site{display:grid;grid-template-columns:clamp(215px,19vw,280px) minmax(0,1240px)}
+header{position:sticky;top:0;height:100vh;height:100dvh;grid-area:1/1;padding:16px 24px 64px 32px;display:flex;flex-direction:column;overflow-y:auto}
+.name{font-size:29px;font-weight:700;letter-spacing:-.045em;line-height:1;color:#c4511a}
+.name:hover{text-decoration:none}
+.bio{margin-top:22px;font-size:16px;line-height:1.4;max-width:46ch;text-wrap:pretty}
+.bio+.bio{margin-top:10px}
+.bio a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.bio a:hover{color:#c4511a}
+nav{display:grid;margin-top:34px}
+nav a{padding:3px 0}
+nav a[aria-current]{font-weight:700}
+.place{margin-top:5px;font-size:15px;color:var(--soft)}
+
+/* everything beside the column: the same text, and the work */
+main{padding:20px 32px 90px 0;font-size:16px;line-height:1.4}
+/* the footer rests at the bottom of the left column, on the same edge as the menu; on phones it follows the page */
+footer{grid-area:1/1;align-self:end;position:sticky;bottom:0;padding:10px 24px 22px 32px;background:#fff;font-size:15px;line-height:1.4;color:var(--soft)}
+main>section{display:none}
+main>section.on{display:block}
+.pen{filter:grayscale(1)}
+.soft{color:var(--soft);font-size:15px}
+.cap{margin-top:10px}
+.first img{max-height:calc(100dvh - 92px);object-fit:cover;object-position:50% 40%}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px}
+.card{display:block}
+.card:hover{text-decoration:none}
+.card:hover h2{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cover{aspect-ratio:1.5764}
+.cover img{height:100%;object-fit:cover}
+.cover.ink img{object-fit:contain;object-position:0 100%}
+/* Architecture: a wide lead image, then one solid box per category with its work listed inside */
+.lead{margin-bottom:28px}
+@media (min-width:561px){.words h1{white-space:nowrap}} /* every opening line stays on one line, except on phones */
+.wide img{aspect-ratio:3;object-fit:cover;object-position:50% 23%}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.box{aspect-ratio:1;background:#c4511a;color:#fff;padding:14px 16px}
+.box h2{font-weight:700;margin-bottom:8px}
+.box li a{display:inline-block;padding:3px 0}
+.box ul{list-style:none;margin:0;padding:0}
+.box :focus-visible{outline-color:#fff}
+#v-category h1{margin-bottom:14px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lead img{max-height:calc(100dvh - 150px);object-fit:cover;object-position:50% 45%}
+.lead.ink img{object-fit:contain;object-position:0 50%}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 84px}
+.about .t{max-width:46ch;margin-top:22px;text-wrap:pretty}
+.about .t+.t{margin-top:10px}
+dl{display:grid;gap:3px;align-content:start}
+dl div{display:grid;grid-template-columns:104px minmax(0,1fr)}
+dt{color:var(--soft)}
+dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.row{display:flex;gap:24px;margin-bottom:44px;align-items:flex-start}
+.note{margin:84px 0 28px}
+.note h2{font-weight:700}
+figure{margin:0;flex:var(--r) 1 0}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.more{display:flex;gap:24px;margin-top:70px}
+.words{max-width:46ch;display:grid;gap:10px;text-wrap:pretty}
+.words .timer{color:#c4511a;font-size:44px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:10px 0 8px}
+.words a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+dialog{position:fixed;inset:0;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog img{height:100%;min-height:0;object-fit:contain;padding:0 24px 24px;cursor:zoom-out}
+.bar{display:flex;gap:22px;align-items:center;padding:8px 24px;font-size:16px}
+.bar p{margin-right:auto;color:var(--soft)}
+.bar #shut{font-weight:700}
+.bar button{color:inherit;font:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+
+@media(max-height:620px){header{padding-bottom:22px}footer{grid-area:2/1;position:static}} /* very short windows: the footer moves below, so it never covers the menu */
+@media(max-width:820px){
+  .site{display:block}
+  header{display:contents} /* lets the menu stick for the whole page, not just the header */
+  .name{display:inline-block;margin:16px 16px 0}
+  .place{margin-inline:16px}
+  .bio{margin:14px 16px 0}
+  /* the menu as a bar: faint lines above and below, the current page marked on the lower one */
+  nav{display:flex;position:sticky;top:0;z-index:1;background:#fff;column-gap:28px;margin-top:20px;padding:0 16px;border:solid #dedede;border-width:1px 0;font-size:clamp(14px,4vw,17px)}
+  nav a{padding:12px 0;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--soft)}
+  nav a:hover{text-decoration:none;color:var(--ink)}
+  nav a[aria-current]{font-weight:400;color:var(--ink);border-color:#c4511a}
+  .more a{padding:10px 0}
+  main{padding:18px 16px 0;min-height:calc(100dvh - 151px)}
+  footer{position:static;padding:64px 16px 22px}
+  .cards{gap:40px 16px}
+}
+@media(max-width:560px){
+  nav{justify-content:space-between;column-gap:6px}
+  .cards,.about{grid-template-columns:minmax(0,1fr)}
+  .about{margin-bottom:54px}
+  .note{margin-top:60px}
+  .three,.boxes{grid-template-columns:minmax(0,1fr)}
+  .wide img{aspect-ratio:2.4;object-position:50% 8%}
+  .box{aspect-ratio:auto;min-height:150px}
+  .box li a{padding:7px 0}
+  .row{flex-direction:column;gap:30px;margin-bottom:30px}
+  figure{flex:none;width:100%}
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <div class="site-shell">
-    <aside class="sidebar" aria-label="Site navigation">
-      <a class="site-name" href="index.html" aria-label="Eric Brock, About page"><span id="site-name">ERICBROCK</span></a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="active" aria-current="page" href="index.html">About</a>
-        <a href="now.html">Now</a>
-        <a href="work.html">Work</a>
-        <a href="coaching.html">Coaching</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <div class="sidebar-links" aria-label="External links">
-        <a href="mailto:eric@brck.design">Email</a>
-        <a href="https://www.linkedin.com/in/ebj/">LinkedIn</a>
-        <a href="https://github.com/ericbrck">GitHub</a>
-      </div>
-    </aside>
+<div class="site">
+  <header>
+    <a class="name" href="#home">brck</a>
+    <p class="place">Phoenix, Arizona</p>
+    <p class="bio"><a href="#about">Eric Brock</a> is a designer of spaces, narratives and sound.</p>
+    <p class="bio">Currently a Master of Architecture candidate at <a href="https://design.asu.edu/">Arizona State</a>. Previously an Admissions Officer at Johns Hopkins and Howard.</p>
+    <nav aria-label="Main">
+      <a href="#architecture">Architecture</a>
+      <a href="#narrative">Narrative</a>
+      <a href="#sound">Sound</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <main id="content" tabindex="-1">
-      <article class="page about-page">
-        <header class="about-intro">
-          <h1 class="visually-hidden">About Eric Brock</h1>
-          <div class="typed-line" aria-label="M.Arch candidate at ASU focused on computational architecture">
-            <span aria-hidden="true">&gt;</span>
-            <span> M.Arch candidate at ASU focused on computational architecture</span><span class="typed-cursor" aria-hidden="true">_</span>
-          </div>
-        </header>
+  <main>
+    <section id="v-home" aria-label="Home"><a class="card first" href="#forum"><img src="img/forum-1.jpg" width="1600" height="1015" alt="Brick arcades and a long white canopy at Phoenix Forum"><h2 class="cap">Phoenix Forum</h2><p class="soft">Civic, competition proposal</p></a></section>
+    <section id="v-architecture" aria-label="Architecture"><div class="words lead">
+      <h1>Spaces that are monumental, yet remain at the human scale.</h1>
+      <p>The work is understanding the world around us, and revealing a timeless form through light and shadow.</p>
+    </div><a class="wide" href="#forum" id="wide"></a><div class="boxes" id="boxes"></div></section>
+    <section id="v-category" aria-label="Category"></section>
+    <section id="v-project" aria-label="Project"></section>
+    <section id="v-narrative" aria-label="Narrative"><div class="words">
+      <h1>Admissions consulting and narrative design for students.</h1>
+      <p class="timer" id="timer" role="timer" aria-label="Five-minute countdown">5:00</p>
+      <p>Five minutes. That’s how much time an Admissions Officer has to read your entire application.</p>
+      <p>A first-generation student myself, and a former Admissions Officer at Johns Hopkins and Howard, I now work with students as a mentor, designing a narrative for each of them from the ground up. Every choice is tailored: the clubs to join, the ones to start, and the initiatives to lead.</p>
+      <p>It’s not about designing an entirely new facade. Through custom tailoring, your story becomes polished, unique, and qualified, so that in five minutes, your application is not only read, but understood, and ready for committee.</p>
+      <p>I take on new work rarely, and selectively.</p>
+    </div></section>
+    <section id="v-sound" aria-label="Sound"><div class="words">
+      <h1>Creative direction and narrative design for recording artists.</h1>
+      <p>The work is designing an aural architecture unique to the artist: rooted in sonic values, and a soundscape made to measure.</p>
+    </div></section>
+    <section id="v-about" aria-label="About"><div class="words">
+      <h1>brck.design is the studio of Eric Brock.</h1>
+      <p>Born in Phoenix, I am an M.Arch candidate at The Design School at Arizona State University. I began in classical architecture and technical drawing at the Catholic University of America.</p>
+      <p>Before architecture school, I worked as an Admissions Officer at Johns Hopkins and Howard.</p>
+    </div></section>
+    <section id="v-contact" aria-label="Contact"><div class="words">
+      <h1><a href="mailto:eric@brck.design">eric@brck.design</a></h1>
+      <p><a href="https://www.linkedin.com/in/ebj/">LinkedIn</a></p><p><a href="https://github.com/ericbrck">GitHub</a></p>
+    </div></section>
+  </main>
+  <footer>© 2026 brck</footer>
+</div>
 
-        <a class="portfolio-cta" href="assets/Brock_Portfolio.pdf">
-          <span>
-            <strong>View architecture portfolio</strong>
-          </span>
-          <span class="cta-arrow" aria-hidden="true">↗</span>
-        </a>
+<dialog id="box" aria-label="Image viewer">
+  <div class="bar"><p id="boxCap"></p><button id="prev">Previous</button><button id="next">Next</button><button id="shut" autofocus>Close</button></div>
+  <img id="boxImg" alt="">
+</dialog>
 
-        <div class="prose">
-          <p>Eric Brock is an M.Arch candidate at The Design School at Arizona State University. Through studio, technical coursework, research, and early writing, he is building the foundation for a future in computational architecture.</p>
-          <p>His path to architecture began at Catholic University of America, where he studied classical architecture and technical drawing before transferring to ASU. Prior to architecture school, he worked in undergraduate admissions at Johns Hopkins and Howard. That experience informs his interest in how technical knowledge is taught, accessed, and applied.</p>
-        </div>
+<script>
+{
+const S={}; // image sizes, filled in below
+Object.assign(S,{"chair-1":[1280,676],"chair-2":[981,896],"chair-3":[1476,1070],"chair-4":[1336,734],"chair-5":[1552,942],"cube-1":[1600,1200],"cube-2":[1600,1200],"cube-3":[1600,1200],"cube-4":[1600,1200],"cube-5":[1600,1200],"forum-1":[1600,1015],"forum-2":[1600,1015],"forum-3":[1600,1015],"forum-4":[1600,1015],"forum-5":[1600,1015],"forum-6":[1600,1015],"forum-7":[1600,1015],"forum-8":[1600,1015],"forum-9":[1600,1015],"forum-sketch-1":[1600,345],"forum-sketch-2":[1600,847],"forum-sketch-5":[1600,1287],"forum-sketch-6":[1600,1160],"forum-sketch-7":[1600,1184],"kinetic-1":[1600,1090],"kinetic-2":[1600,1190],"kinetic-3":[1600,1247],"park-1":[1043,406],"library-1":[1600,1276],"pavilion-1":[1600,1200],"pavilion-2":[1600,1200],"pavilion-3":[1600,1200],"pavilion-4":[1600,600],"pavilion-5":[1600,1200],"pavilion-6":[1600,1200],"shade-1":[1600,1214],"shade-2":[1600,1191],"shade-3":[1600,1123],"shade-4":[1600,1267],"shade-5":[1600,785],"shade-6":[1552,985]});
+// c: project colour. n: [light, bold] halves of the title.
+const P=[
+{id:"forum",k:"Project",n:["Phoenix","Forum"],rel:["kinetic"],c:"#c4511a",cover:"forum-4",hero:"forum-1",
+ q:"We must create an architecture that is rooted in Arizonan design; but it must embrace the ingenuity and spirit of the future.",by:"From the sketchbook",
+ t:"A passenger vertiport for Deer Valley Airport. The terminal opens onto a central courtyard, shaded by a steel and PTFE canopy and lined with brick arcades for adaptive use.",
+ f:[["Status","Competition proposal"],["Year","2026"],["Category","Civic"],["Program","Passenger vertiport"],["Place","Deer Valley Airport, Phoenix"],["Competition","AIA Phoenix Metro IDEAS"]],
+ // Renders first, then the drawings together. notes: a short text shown above the group of that name.
+ notes:{"Conceptual process":"The project was first understood through drawing. Each sketch tests an idea by hand, from the line of the roof to the way a column meets the ground, until form, material and movement begin to reveal the true essence of the structure."},
+ p:[["Canopy",[["forum-2","From the desert edge"]],[["forum-7","Between canopy and arcade"]]],
+    ["Arcades",[["forum-3","Inside, evening"],["forum-5","Courtyard front"]],[["forum-4","The round window"],["forum-8","Brick arches"]]],
+    ["Terminal",[["forum-6","Entrance"],["forum-9","Hall"]]],
+    ["Conceptual process",[["forum-sketch-1","First terminal"]],[["forum-sketch-2","Terminal studies"],["forum-sketch-5","The bow of the ship"]],[["forum-sketch-6","Aircraft elevator"],["forum-sketch-7","A jewel of the desert"]],[["kinetic-1","Rotating structural panels"]]]]},
+{id:"pavilion",k:"Concepts",n:["Ornamentation","of Light"],c:"#087a58",cover:"pavilion-3",hero:"pavilion-4",
+ q:"Because we live so much indoors, in this desert, a frame to the sky reminds us of the world’s exteriority.",by:"From the workbook",
+ t:"A shaded pavilion whose perforated roof turns midday sun into pattern. The ornament was drawn first, and the structure followed.",
+ f:[["Status","Concept"],["Year","2026"],["Category","Culture"],["Program","Shaded pavilion"],["Tools","Rhino, Raven"],["Shown","The modular roof, developed with Raven"]],
+ p:[["Pavilion",[["pavilion-2","Perforated roof"],["pavilion-3","Beneath the ornament"],["pavilion-1","From the side"]]],
+    ["Modular roof, developed with Raven",[["pavilion-5","Modular roof, edge"],["pavilion-6","Modular roof, underside"]]]]},
+{id:"cube",k:"Concepts",n:["A Room","for the Sky"],c:"#75632f",cover:"cube-5",hero:"cube-2",
+ q:"In the desert, I feel as though the sky is not framed enough. I imagined a clear Phoenix sky: just the pure bliss of blue.",by:"From the workbook",
+ t:"One room, cut until light becomes its only furniture.",
+ f:[["Status","Concept"],["Year","2026"],["Category","Culture"],["Program","Single room"],["Tools","Rhino"]],
+ p:[["Inside",[["cube-3","A frame for the sky"],["cube-5","Light through the wall"]]],["Outside",[["cube-1","South and east"],["cube-4","The entrance"]]]]},
+{id:"chairs",k:"Concepts",n:["Zero-Gravity","Seating"],c:"#b8233a",cover:"chair-1",hero:"chair-5",
+ t:"A seating system for airport waiting spaces, designed around the hours before a flight. Luggage storage and charging are built in, and the recline is moved by the body.",
+ f:[["Status","Concept, in sketches"],["Year","2026"],["Category","Furniture"],["Program","Airport seating system"]],
+ p:[["Drawings",[["chair-1","Recliner with table"],["chair-2","Rocker with luggage storage"]],[["chair-3","Seating studies"],["chair-4","Bucket seat"]],[["chair-5","Zero-gravity lounge"]]]]},
+{id:"kinetic",k:"Studies and sketches",n:["Kinetic","Architecture"],rel:["forum"],c:"#8f5a00",cover:"kinetic-1",hero:"kinetic-1",
+ q:"The true architecture of this next new age is not a static one.",by:"From the sketchbook",
+ t:"Walls that turn, roofs that roll and chimneys that draw heat away: buildings that respond to the sun.",
+ f:[["Status","Study, in sketches"],["Year","2026"],["Category","Research"],["Program","Climate and movement"],["Shown","Rotating structural panels, drawn for Phoenix Forum"]],
+ p:[["Movement",[["kinetic-1","Rotating structural panels"]],[["kinetic-2","Kinetic architecture"],["kinetic-3","Reactions to light"]]],["Cooling",[["shade-5","Solar chimney"],["shade-4","Double roof"]]]]},
+{id:"sketchbook",k:"Studies and sketches",n:["The","Sketchbook"],c:"#222222",cover:"park-1",hero:"park-1",
+ t:"A shaded market sketched for downtown Phoenix, studies of places by others, and a design from a workshop with Alberto Kalach.",
+ f:[["Status","Ongoing"],["Year","2026"],["Category","Drawing"],["Medium","Pen and pencil"],["Shown","Arizona Center, Phoenix; Four Freedoms Park, Louis Kahn; Toronto Reference Library, Raymond Moriyama"]],
+ p:[["Drawings",[["shade-1","A shaded market, Arizona Center"],["shade-2","The blanket roof"],["shade-3","Walls, bench and view"]],[["library-1","Column study, Toronto Reference Library, Raymond Moriyama, 1977"],["shade-6","Own design, from a three-day workshop with Alberto Kalach, Taliesin West"]]]]}
+];
+const $=i=>document.getElementById(i),by=id=>P.find(p=>p.id===id);
+const pic=(n,alt,x="")=>`<img src="img/${n}.jpg" width="${S[n][0]}" height="${S[n][1]}" alt="${alt}" ${drawn(n)?'class="pen"':""} ${x}>`;
+const full=p=>p.n.join(" "),drawn=n=>/sketch|shade|building|chair|kinetic|park|library/.test(n);
+const line=p=>`${p.f[0][1]}, ${p.f[1][1]}`;
+// k: Eric's own categories, one box each. The box lists its work; its title opens the category (or the work itself, if there is only one).
+const cats=[...new Set(P.map(p=>p.k))],inCat=c=>P.filter(p=>p.k===c),slug=c=>c.toLowerCase().replace(/ /g,"-");
+const fact=(p,k)=>(p.f.find(x=>x[0]===k)||[])[1],kind=p=>`${fact(p,"Category")}, ${(fact(p,"Program")||fact(p,"Medium")).toLowerCase()}`;
+$("wide").innerHTML=pic("forum-5","Phoenix Forum");
+$("boxes").innerHTML=cats.map(c=>{const L=inCat(c);return `<div class="box"><h2><a href="#${L.length>1?slug(c):L[0].id}">${c}</a></h2><ul>${L.map(p=>`<li><a href="#${p.id}">${full(p)}</a></li>`).join("")}</ul></div>`}).join("");
+const category=c=>{const L=inCat(c);$("v-category").innerHTML=`<h1>${c}</h1><div class="cards${L.length>2?" three":""}">${L.map(p=>`<a class="card" href="#${p.id}"><div class="cover ${drawn(p.cover)?"ink":""}">${pic(p.cover,"")}</div><h2 class="cap">${full(p)}</h2><p class="soft">${kind(p)}</p></a>`).join("")}</div><p class="more"><a href="#architecture">All categories</a></p>`};
 
-        <div class="page-end-rule" aria-hidden="true"></div>
-      </article>
-    </main>
-  </div>
-  <script src="site.js?v=20260717b"></script>
+const fig=([n,c])=>`<figure style="--r:${(S[n][0]/S[n][1]).toFixed(3)}"><button data-n="${n}" data-c="${c}" aria-label="Enlarge: ${c}">${pic(n,c,'loading="lazy"')}</button><figcaption>${c}</figcaption></figure>`;
+const project=p=>{const next=P[(P.indexOf(p)+1)%P.length];
+  $("v-project").innerHTML=`<div class="lead ${drawn(p.hero)?"ink":""}">${pic(p.hero,full(p))}</div>
+  <div class="about"><div><h1>${full(p)}</h1><p class="soft">${line(p)}</p><p class="t">${p.t}</p>${p.q?`<p class="t">“${p.q}”</p>`:""}</div>
+  <dl>${p.f.slice(2).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}${p.rel?`<div><dt>Related</dt><dd>${p.rel.map(i=>`<a href="#${i}">${full(by(i))}</a>`).join(", ")}</dd></div>`:""}</dl></div>
+  ${p.p.map(([h,...R])=>(p.notes&&p.notes[h]?`<div class="words note"><h2>${h}</h2><p>${p.notes[h]}</p></div>`:"")+R.map(r=>r.filter(x=>x[0]!==p.hero)).filter(r=>r.length).map(r=>`<div class="row">${r.map(fig).join("")}</div>`).join("")).join("")}
+  <p class="more"><a href="#architecture">All categories</a><a href="#${next.id}">Next: ${full(next)}</a></p>`};
+
+const views=["home","architecture","narrative","sound","about","contact"];
+// On phones the menu stays where it is when you switch pages: never scroll back up past it.
+const keep=v=>v==="home"||!matchMedia("(max-width:820px)").matches?0:Math.min(scrollY,document.querySelector("main").offsetTop-document.querySelector("nav").offsetHeight);
+const show=()=>{const h=location.hash.slice(1),p=by(h),c=cats.find(c=>slug(c)===h),v=p?"project":c?"category":views.includes(h)?h:"home",y=keep(v);
+  if(p)project(p);if(c)category(c);
+  document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll("nav a").forEach(a=>{const k=a.hash.slice(1);k===h&&v!=="home"?a.setAttribute("aria-current","page"):(p||c)&&k==="architecture"?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});
+  document.title=p||c?(c||full(p))+", brck":v==="home"?"brck":v[0].toUpperCase()+v.slice(1)+", brck";scrollTo(0,y)};
+addEventListener("hashchange",show);show();
+
+// Narrative: five minutes that run only while that page is open and in view. Leaving holds the time, reloading starts it over.
+let left=3e5,last=Date.now();
+setInterval(()=>{const now=Date.now(),on=$("v-narrative").classList.contains("on")&&!document.hidden;if(on)left=Math.max(0,left-(now-last));last=now;
+  const n=Math.ceil(left/1e3),t=Math.floor(n/60)+":"+String(n%60).padStart(2,"0");if(on&&$("timer").textContent!==t)$("timer").textContent=t},200);
+
+let set=[],at=0;
+const draw=()=>{const b=set[at];$("boxImg").src=`img/${b.dataset.n}.jpg`;$("boxImg").classList.toggle("pen",drawn(b.dataset.n));$("boxImg").alt=$("boxCap").textContent=b.dataset.c};
+const step=d=>{at=(at+d+set.length)%set.length;draw()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;
+  set=[...document.querySelectorAll("#v-project [data-n]")];at=set.indexOf(b);draw();$("box").showModal()});
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("shut").onclick=$("boxImg").onclick=()=>$("box").close();
+addEventListener("hashchange",()=>{if($("box").open)$("box").close()});
+$("box").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+}
+</script>
 </body>
 </html>
